@@ -107,16 +107,17 @@ a {
   left: 0;
   width: 100%;
   height: 100%;
-  backdrop-filter: blur(20px) brightness(1.2);
-  -webkit-backdrop-filter: blur(20px) brightness(1.2);
-  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(18px) brightness(0.5);
+  -webkit-backdrop-filter: blur(18px) brightness(0.5);
+  background: rgba(0, 0, 0, 0.75);
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-direction: column;
   z-index: 9999;
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.6s ease, visibility 0.6s ease;
+  transition: opacity 1s ease, visibility 0.6s ease;
 }
 
 .loading-screen.hidden {
@@ -135,17 +136,17 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 25px;
+  text-align: center;
+  gap: 20px;
 }
 
 .loader {
-  width: 80px;
-  height: 80px;
-  border: 5px solid rgba(255, 255, 255, 0.2);
-  border-top: 5px solid #9b5de5;
-  border-right: 5px solid #f15bb5;
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(100, 149, 237, 0.2);
+  border-top: 3px solid #6495ED;
   border-radius: 50%;
-  animation: spin 1.5s linear infinite, glow 2s ease-in-out infinite;
+  animation: spin 1s ease-in-out infinite;
 }
 
 @keyframes spin {
@@ -157,52 +158,20 @@ a {
   }
 }
 
-@keyframes glow {
-  0%, 100% { 
-    box-shadow: 
-      0 0 20px rgba(155, 93, 229, 0.6),
-      0 0 40px rgba(241, 91, 181, 0.5),
-      0 0 60px rgba(0, 187, 249, 0.3);
-  }
-  50% { 
-    box-shadow: 
-      0 0 30px rgba(155, 93, 229, 1),
-      0 0 60px rgba(241, 91, 181, 0.9),
-      0 0 90px rgba(0, 187, 249, 0.6);
-  }
-}
-
 .loading-text {
-  color: white;
-  margin: 0;
-  font-size: 1.8rem;
-  letter-spacing: 3px;
-  font-weight: 300;
-  text-transform: uppercase;
-  background: linear-gradient(90deg, #9b5de5, #f15bb5, #00bbf9, #9b5de5);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: shimmer 3s linear infinite, fadeText 2s ease-in-out infinite;
-}
-
-@keyframes shimmer {
-  0% { 
-    background-position: 0% center; 
-  }
-  100% { 
-    background-position: 200% center; 
-  }
+  margin-top: 18px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #e0e0e0;
+  text-shadow: 0 0 12px rgba(13, 110, 253, 0.5);
+  animation: fadeText 1.8s ease-in-out infinite;
 }
 
 @keyframes fadeText {
   0%, 100% { 
-    opacity: 0.8;
-    transform: translateY(0);
+    opacity: 0.7; 
   }
   50% { 
-    opacity: 1;
-    transform: translateY(-3px);
+    opacity: 1; 
   }
 }

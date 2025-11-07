@@ -15,7 +15,7 @@
     <div class="stars"></div>
     <div class="shooting-stars"></div>
 
-    <div id="loading-screen" class="loading-screen hidden">
+    <div id="loading-screen" class="loading-screen visible">
         <div class="loader-container">
             <div class="loader"></div>
             <h1 class="loading-text">Loading...</h1>
@@ -23,16 +23,15 @@
     </div>
 
     <script>
-      (function(){
-        try {
-          const ls = document.getElementById('loading-screen');
-          const navigating = sessionStorage.getItem('navigating');
-          if (ls && !navigating) {
+      window.addEventListener('load', function() {
+        const ls = document.getElementById('loading-screen');
+        setTimeout(() => {
+          if (ls) {
             ls.classList.remove('visible');
             ls.classList.add('hidden');
           }
-        } catch(e){}
-      })();
+        }, 3000);
+      });
     </script>
 
     <div class="container" id="container">
