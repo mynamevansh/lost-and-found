@@ -11,13 +11,27 @@
     <link rel="stylesheet" href="css/style2.css">
 </head>
 <body>
-    <div style="position: absolute; top: 20px; right: 20px; z-index: 100;">
-        <button onclick="logout()" style="background: rgba(255, 150, 160, 1); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600;">Logout</button>
+    <!-- Shooting stars background -->
+    <div class="shooting-stars"></div>
+
+    <nav class="main-nav">
+        <button class="nav-btn logout-btn" onclick="logout()">
+            <span>Logout</span>
+        </button>
+    </nav>
+
+    <div class="main-header">
+        <h1>Lost & Found</h1>
+        <p>Discover • Recover • Return</p>
     </div>
 
     <div class="container">
-        <a href="#" class="lost" onclick="navigateWithLoader('lost.html')">Lost</a>
-        <a href="#" class="found" onclick="navigateWithLoader('found.html')">Found</a>
+        <a href="#" class="lost" onclick="navigateWithLoader('lost.html')">
+            <span>Lost</span>
+        </a>
+        <a href="#" class="found" onclick="navigateWithLoader('found.html')">
+            <span>Found</span>
+        </a>
     </div>    
 
     <div id="loading-screen" class="loading-screen hidden">
@@ -63,5 +77,6 @@
     </script>
 
     <script src="js/app.js"></script>
+    <script src="js/stars.js"></script>
 </body>
 </html>

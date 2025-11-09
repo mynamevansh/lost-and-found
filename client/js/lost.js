@@ -1,28 +1,4 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const starCount = 100;
-    const shootingStarCount = 500;
-    const starsContainer = document.querySelector('.stars');
-    const shootingStarsContainer = document.querySelector('.shooting-stars');
-
-    for (let i = 0; i < starCount; i++) {
-        const star = document.createElement('div');
-        star.classList.add('star');
-        star.style.top = Math.random() * 100 + 'vh';
-        star.style.left = Math.random() * 100 + 'vw';
-        star.style.animationDuration = Math.random() * 1.5 + 0.5 + 's';
-        starsContainer.appendChild(star);
-    }
-
-    for (let i = 0; i < shootingStarCount; i++) {
-        const shootingStar = document.createElement('div');
-        shootingStar.classList.add('shooting-star');
-        shootingStar.style.top = Math.random() * 100 + 'vh';
-        shootingStar.style.left = Math.random() * 100 + 'vw';
-        shootingStar.style.animationDelay = Math.random() * 3 + 's';
-        shootingStar.style.animationDuration = Math.random() * 2 + 1 + 's';
-        shootingStarsContainer.appendChild(shootingStar);
-    }
-
     const form = document.querySelector('.lost-form');
     const container = document.querySelector('.lost-container');
     const searchInput = document.getElementById('searchInput');
@@ -192,6 +168,16 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
+        // Get submit button and toggle loading state
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = submitBtn.querySelector('.btn-text');
+        const btnSpinner = submitBtn.querySelector('.btn-spinner');
+        
+        // Disable button and show loading state
+        submitBtn.disabled = true;
+        btnText.style.display = 'none';
+        btnSpinner.style.display = 'inline-flex';
+
         const formData = new FormData(form);
 
         try {
@@ -218,6 +204,11 @@ document.addEventListener('DOMContentLoaded', function () {
         } catch (error) {
             console.error('❌ Error submitting form:', error);
             alert('Error submitting form: ' + error.message);
+        } finally {
+            // Re-enable button and hide loading state
+            submitBtn.disabled = false;
+            btnText.style.display = 'inline-flex';
+            btnSpinner.style.display = 'none';
         }
     });
 

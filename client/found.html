@@ -8,18 +8,15 @@
   <title>Found Page</title>
 </head>
 <body>
-  <div class="stars"></div>
-  <div class="shooting-stars"></div>
+  <nav class="nav-bar">
+    <button class="nav-btn home-btn" onclick="goHome()">Home</button>
+    <button class="nav-btn logout-btn" onclick="logout()">Logout</button>
+  </nav>
 
-  <div style="position: fixed; top: 20px; right: 20px; z-index: 1000;">
-    <button onclick="goHome()" style="background: rgba(100, 150, 200, 1); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; margin-right: 10px;">Home</button>
-    <button onclick="logout()" style="background: rgba(255, 150, 160, 1); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600;">Logout</button>
-  </div>
-
-  <h1>"Found Items"</h1>
+  <h1>Found Items</h1>
   
   <div class="filter-section">
-    <input type="text" id="searchInput" placeholder="🔍 Search items by name..." />
+    <input type="text" id="searchInput" placeholder="🔍 Search items by name..." autocomplete="off" />
     <select id="sortSelect">
       <option value="newest">Newest First</option>
       <option value="oldest">Oldest First</option>
@@ -35,16 +32,16 @@
       <h2>Report a Found Item</h2>
 
       <label for="name">Finder Name:</label>
-      <input type="text" id="name" name="name" placeholder="Your name" required />
+      <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name" />
 
       <label for="itemName">Item Found:</label>
-      <input type="text" id="itemName" name="itemName" placeholder="e.g., Blue Backpack, iPhone 13" required />
+      <input type="text" id="itemName" name="itemName" placeholder="e.g., Blue Backpack, iPhone 13" required autocomplete="off" />
 
       <label for="location">Found Location:</label>
-      <input type="text" id="location" name="location" placeholder="e.g., Library 3rd Floor, Parking Lot B" required />
+      <input type="text" id="location" name="location" placeholder="e.g., Library 3rd Floor, Parking Lot B" required autocomplete="off" />
 
       <label for="contactInfo">Contact Info:</label>
-      <input type="text" id="contactInfo" name="contactInfo" placeholder="Email or phone number" required />
+      <input type="text" id="contactInfo" name="contactInfo" placeholder="Email or phone number" required autocomplete="email tel" />
 
       <label for="photo">Upload Photo:</label>
       <input type="file" id="photo" name="photo" accept="image/*" />
@@ -52,7 +49,13 @@
       <label for="description">Description:</label>
       <textarea id="description" name="description" rows="4" placeholder="Describe the item, condition, distinguishing features..." required></textarea>
 
-      <button type="submit">Submit</button>
+      <button type="submit" id="submitBtn">
+        <span class="btn-text">Submit</span>
+        <span class="btn-spinner" style="display: none;">
+          <span class="spinner"></span>
+          Submitting...
+        </span>
+      </button>
     </form>
   </div>
 
